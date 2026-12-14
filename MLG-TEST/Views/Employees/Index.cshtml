@@ -1,0 +1,25 @@
+﻿@model IEnumerable<MLG_TEST.ViewModels.EmployeeListItem>
+<h2> Employees</h2>
+<a asp-action="Create">Add Employee</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Hire Date</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.Name</td>
+                <td>@employee.Email</td>
+                <td>@employee.HireDate.ToString("yyyy-MM-dd")</td>
+                <td>@employee.Department</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

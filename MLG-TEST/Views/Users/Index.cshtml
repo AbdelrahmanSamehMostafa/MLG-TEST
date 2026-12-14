@@ -1,0 +1,40 @@
+@model MLG_TEST.Services.ReqresResponse<List<MLG_TEST.Services.ReqresUser>>
+<h2>Users</h2>
+@if (ViewData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Avatar</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Data ?? new())
+        {
+            <tr>
+                <td><img src="@user.Avatar" alt="@user.FirstName @user.LastName" width="48" height="48" class="rounded-circle" /></td>
+                <td>@user.FirstName</td>
+                <td>@user.LastName</td>
+                <td>@user.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Page > 1)
+{
+    <a href="?page=@(Model.Page - 1)">Previous</a>
+}
+@if (Model.TotalPages > 0)
+{
+    <span>Page @Model.Page of @Model.TotalPages</span>
+}
+@if (Model.Page < Model.TotalPages)
+{
+    <a href="?page=@(Model.Page + 1)">Next</a>
+}
